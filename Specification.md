@@ -46,6 +46,18 @@ string RID
 - This field is set by the Server. In the case of REST, `RID` is unique per call. In the case of WebSocket, `RID` is unique per WebSocket session. 
 - The Service MUST reply with the same value in the Response object. This member is used for the Server to route the Response back to its Client requester.
 
+The Server will then wrap the Request object in a Server-to-Service message, and send to the Service identified in `TID`. A Server-to-Service message has the following members:
+```
+string Header
+```
+- The header is currently unused
+```
+RequestObject Data
+```
+- The wrapped Request object, as defined in section 2
+- The Request object MUST contain the `RID` attached by the Server
+- The `TID` field of the Request object SHOULD be omitted by the Server
+
 ## 3. Response object
 When a RPC call delivered to the Service, the Service MUST reply with a Response, except for in the case of Notifications. The response is expressed as a single JSON Object, with the following members:
 ```
@@ -81,8 +93,8 @@ string Message
 ```
 object Data
 ```
-A Primitive or Structured value that contains additional information about the error.
-This may be omitted.
+- A Primitive or Structured value that contains additional information about the error.
+- This may be omitted.
 
 ### 3.2 Response object from Service to Server
 Before a Response object is returned to the Server from a Service, the Service must attach an extra field in the Response object
@@ -90,4 +102,16 @@ Before a Response object is returned to the Server from a Service, the Service m
 string RID
 ```
 - A string identifier that identifies the requester Client.
-- This field is MUST match the `RID` field of the corresponding Request object the Service received from the server.
+- This field is MUST match the `RID` field of the corresponding Request object the Service received from the server in a Server-to-Service message.
+
+The Service will then wrap the Response object in a Service-to-Server message, and send to the Server. The Service-to-Server message has the following members:
+```
+string Header = ""
+```
+- This field SHOULD be omitted
+- If this field is included, it MUST be an empty string
+```
+ResponseObject Data
+```
+- The wrapped Response object, as defined in section 3
+- The Response object MUST contain the `RID` field
