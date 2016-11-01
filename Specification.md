@@ -115,3 +115,19 @@ ResponseObject Data
 ```
 - The wrapped Response object, as defined in section 3
 - The Response object MUST contain the `RID` field
+
+## 4 Examples
+Syntax:
+```
+C-->S data sent to Server from Client
+S-->V data sent to Service from Server
+S<--V data sent to Server from Service
+C<--S data sent to Client from Server
+```
+RPC call with positional parameters:
+```
+C-->S: {"TID":"MyService", "Method":"echo", "Params":["hello","world"], "ID":"1"}
+S-->V: {"Header":"", "Data":{"Method":"echo", "Params":["hello","world"], "ID":"1", "RID":"0b5659c8-20a3-484b-b8a5-28bf95944bf7"}}
+V-->S: {"Header":"", "Data":{"Result":["hello","world"], "ID":"1", "RID":"0b5659c8-20a3-484b-b8a5-28bf95944bf7"}}
+S-->C: {"Result":["hello","world"], "ID":"1"}
+```
