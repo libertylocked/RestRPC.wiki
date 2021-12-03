@@ -1,1 +1,1 @@
-Welcome to the RestRPC wiki!
+Welcome to the RestRPC wiki
